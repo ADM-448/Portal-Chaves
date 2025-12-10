@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Chaves e Automação | Cesar Fernandes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- RESET E VARIÁVEIS (ATUALIZADAS PARA PRETO/AMARELO/VERMELHO) --- */
+        :root {
+            --primary: #111111;
+            /* Preto da Fachada */
+            --secondary: #FFD700;
+            /* Amarelo do Letreiro */
+            --accent: #E60000;
+            /* Vermelho das Faixas/Velocímetro */
+            --whatsapp: #25d366;
+            --dark: #222;
+            --light: #f4f4f4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #fff;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background-color: var(--primary);
+            /* Fundo Preto */
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+            border-bottom: 3px solid var(--accent);
+            /* Borda Vermelha igual a fachada */
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: var(--secondary);
+            /* Texto Amarelo igual logo */
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #fff;
+            /* Detalhe em branco para leitura ou pode ser amarelo tbm */
+        }
+
+        /* --- HERO SECTION (TOPO) --- */
+        .hero {
+            /* Mudei o filtro de Azul para Preto Profundo */
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1558002038-1091a16610d6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            border-bottom: 5px solid var(--secondary);
+            /* Faixa amarela */
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        .hero h1 span {
+            color: var(--secondary);
+            /* Destaque amarelo no título */
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .btn-cta {
+            background-color: var(--whatsapp);
+            color: white;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.3s;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-cta:hover {
+            transform: scale(1.05);
+            background-color: #1ebc57;
+        }
+
+        /* --- SERVIÇOS --- */
+        .section-title {
+            text-align: center;
+            margin: 50px 0 30px;
+            color: var(--primary);
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        /* Tracinho embaixo do titulo vermelho */
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            margin: 10px auto 0;
+        }
+
+        .servicos-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 0 5% 50px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            padding: 30px;
+            width: 300px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+            border-top: 4px solid var(--primary);
+            /* Topo preto */
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-top: 4px solid var(--secondary);
+            /* Vira amarelo ao passar mouse */
+        }
+
+        .card i {
+            font-size: 3rem;
+            color: var(--accent);
+            /* Ícones VERMELHOS (Velocímetro) */
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        /* --- DIFERENCIAIS --- */
+        .diferenciais {
+            background-color: var(--primary);
+            /* Fundo Preto */
+            color: white;
+            padding: 50px 5%;
+            text-align: center;
+            border-top: 3px solid var(--accent);
+            border-bottom: 3px solid var(--accent);
+        }
+
+        .diferenciais h2 {
+            color: var(--secondary);
+            /* Titulo Amarelo */
+            margin-bottom: 10px;
+        }
+
+        .tags {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .tag {
+            background: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        /* --- GALERIA --- */
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            padding: 0 5% 50px;
+        }
+
+        .img-box {
+            background: #000;
+            /* Fundo preto para combinar com video/foto */
+            height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 5px;
+            overflow: hidden;
+            position: relative;
+            border: 2px solid #333;
+        }
+
+        .img-box img,
+        .img-box video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Ajustei para cover ficar mais bonito */
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: transform 0.3s ease;
+        }
+
+        /* Ajuste específico para a imagem vertical caber se quiser */
+        /* .img-box img { object-fit: contain; } */
+
+        .img-box:hover img,
+        .img-box:hover video {
+            transform: scale(1.05);
+        }
+
+        .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.8);
+            color: var(--secondary);
+            /* Texto Amarelo */
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            z-index: 2;
+            border-top: 2px solid var(--accent);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #0a0a0a;
+            color: #aaa;
+            text-align: center;
+            padding: 40px;
+            font-size: 0.9rem;
+            border-top: 3px solid var(--secondary);
+        }
+
+        /* --- BOTÃO FLUTUANTE ZAP --- */
+        .float-zap {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--whatsapp);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+            text-decoration: none;
+            z-index: 2000;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        /* Responsividade */
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">Portal <span style="color:white;">Chaves</span></div>
+        <a href="#contato"
+            style="color: var(--secondary); text-decoration: none; font-weight: bold; border: 1px solid var(--secondary); padding: 5px 15px; border-radius: 4px;">Contato</a>
+    </header>
+
+    <section class="hero">
+        <h1>PORTAL <span>CHAVES</span> E AUTOMAÇÃO</h1>
+        <p>Segurança e rapidez para sua casa ou veículo. Plantão e Peças Originais.</p>
+        <br>
+        <a href="https://wa.me/5544999325779?text=Olá,%20gostaria%20de%20um%20orçamento." class="btn-cta"
+            target="_blank">
+            <i class="fab fa-whatsapp"></i> Pedir Orçamento Rápido
+        </a>
+    </section>
+
+    <h2 class="section-title">Nossos Serviços</h2>
+    <section class="servicos-grid">
+        <div class="card">
+            <i class="fas fa-car"></i>
+            <h3>Chaves Automotivas</h3>
+            <p>Cópias codificadas, chaves canivete e abertura técnica.</p>
+        </div>
+        <div class="card">
+            <i class="fas fa-dungeon"></i>
+            <h3>Portões Eletrônicos</h3>
+            <p>Instalação de motores (Garen, Rossi), placas e controles.</p>
+        </div>
+        <div class="card">
+            <i class="fas fa-key"></i>
+            <h3>Chaves Residenciais</h3>
+            <p>Cópias simples, troca de segredo e cadeados.</p>
+        </div>
+    </section>
+
+    <section class="diferenciais">
+        <h2>POR QUE O JÚNIOR?</h2>
+        <p>Trabalho honesto, preço justo e a garantia do Portal Chaves.</p>
+        <div class="tags">
+            <span class="tag">Atendimento Rápido</span>
+            <span class="tag">Peças Originais</span>
+            <span class="tag">Orçamento na Hora</span>
+            <span class="tag">Motores Rápidos (4s)</span>
+        </div>
+    </section>
+
+    <h2 class="section-title">Trabalhos Realizados</h2>
+    <section class="galeria-grid">
+
+        <div class="img-box">
+            <img src="imagem.jpg" alt="Chaves em Geral">
+            <div class="overlay">Chaves Codificadas</div>
+        </div>
+
+        <div class="img-box">
+            <video autoplay loop muted playsinline>
+                <source src="portaoBranco.mp4" type="video/mp4">
+            </video>
+            <div class="overlay">Instalação Garagem</div>
+        </div>
+
+        <div class="img-box">
+            <video autoplay loop muted playsinline>
+                <source src="portaoPreto.mp4" type="video/mp4">
+            </video>
+            <div class="overlay">Manutenção</div>
+        </div>
+
+    </section>
+
+    <footer id="contato">
+        <p style="font-size: 1.2rem; color: #fff;"><strong>PORTAL CHAVES E AUTOMAÇÃO</strong></p>
+        <p>Atendimento em toda a região</p>
+        <br>
+        <a href="https://wa.me/5544999325779"
+            style="color: var(--whatsapp); text-decoration: none; font-size: 1.3rem; font-weight: bold;">
+            <i class="fab fa-whatsapp"></i> (44) 99932-5779
+        </a>
+        <br><br>
+
+        <p style="font-size: 0.8rem; opacity: 0.7;">
+            Desenvolvido por
+            <a href="https://www.linkedin.com/in/ademar-teisen-38588b334/" target="_blank"
+                style="color: var(--secondary); text-decoration: none; font-weight: bold;">
+                Ademar
+            </a>
+        </p>
+    </footer>
+
+    <a href="https://wa.me/5544999325779?text=Olá,%20vim%20pelo%20site!" class="float-zap" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</body>
+
+</html>
